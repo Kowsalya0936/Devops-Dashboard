@@ -3,6 +3,12 @@ pipeline {
 
     stages {
 
+        stage('Clone Repo') {
+            steps {
+                git 'https://github.com/yourusername/devops-dashboard.git'
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t devops-dashboard .'
