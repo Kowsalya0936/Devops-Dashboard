@@ -1,0 +1,728 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sauvage — Modern Cuisine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f6f0;
+      --ink: #1a1610;
+      --muted: #5a544c;
+      --accent: #c8a96e;
+      --accent-dark: #9a7d4a;
+      --border: #d8d0c4;
+      --card: #ffffff;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 5rem;
+      background: rgba(249,246,240,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      animation: fadeDown 0.8s ease forwards;
+    }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 500; color: var(--muted);
+      text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-reserve {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.65rem 1.6rem;
+      background: var(--ink); color: var(--bg);
+      border: none; cursor: pointer; transition: background 0.2s;
+    }
+    .nav-reserve:hover { background: var(--accent-dark); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 5rem;
+      animation: fadeUp 1s 0.3s both;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500;
+      display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem;
+    }
+    .hero-tag::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent-dark); }
+
+    .hero-desc {
+      font-size: 0.92rem; color: var(--muted); line-height: 1.8;
+      max-width: 380px; margin-top: 2rem; font-weight: 300;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; margin-top: 3rem; align-items: center; }
+
+    .btn-gold {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.9rem 2.2rem; background: var(--accent); color: var(--ink);
+      border: none; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-gold:hover { background: var(--accent-dark); color: #fff; }
+
+    .btn-outline {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.9rem 2.2rem; background: transparent; color: var(--ink);
+      border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .hero-info {
+      display: flex; gap: 2.5rem; margin-top: 4rem;
+      padding-top: 2.5rem; border-top: 1px solid var(--border);
+    }
+    .hero-info-item { }
+    .hero-info-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+    .hero-info-val { font-family: var(--serif); font-size: 1.05rem; margin-top: 0.3rem; font-weight: 400; }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      animation: fadeIn 1.2s 0.5s both;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .hero-img-wrap {
+      width: 100%; height: 100%;
+      background: #2a2218;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-img-overlay {
+      position: absolute; bottom: 3rem; left: 3rem; right: 3rem;
+      background: rgba(26,22,16,0.7); backdrop-filter: blur(10px);
+      padding: 1.2rem 1.5rem; border: 1px solid rgba(200,169,110,0.2);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .overlay-text { font-family: var(--serif); font-size: 1rem; color: #f9f6f0; font-style: italic; }
+    .overlay-price { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      background: var(--ink); color: var(--bg); overflow: hidden;
+      padding: 1rem 0; border-top: 1px solid #333; border-bottom: 1px solid #333;
+    }
+    .marquee-track {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: marquee 18s linear infinite;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item {
+      font-family: var(--serif); font-size: 1rem; font-style: italic;
+      padding: 0 3rem; color: var(--muted); flex-shrink: 0;
+    }
+    .marquee-sep { color: var(--accent); padding: 0; flex-shrink: 0; }
+
+    /* ABOUT */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 8rem 5rem; gap: 6rem; align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative; height: 560px;
+      animation: fadeUp 0.8s both;
+    }
+    .about-img-main {
+      width: 80%; height: 100%;
+      background: linear-gradient(135deg, #3d2f1e 0%, #1a1208 100%);
+      position: relative; overflow: hidden;
+    }
+    .about-img-main::after {
+      content: '🍽'; font-size: 6rem;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      filter: grayscale(1) opacity(0.15);
+    }
+    .about-img-accent {
+      position: absolute; bottom: -2rem; right: 0;
+      width: 55%; height: 45%;
+      background: linear-gradient(135deg, #c8a96e 0%, #9a7d4a 100%);
+      border: 4px solid var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 2.5rem; font-weight: 300;
+      color: var(--ink); letter-spacing: 0.05em;
+    }
+
+    .about-content { }
+    .about-tag {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500;
+      display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem;
+    }
+    .about-tag::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+
+    .about h2 {
+      font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 300; line-height: 1.15; letter-spacing: -0.01em;
+    }
+    .about h2 em { font-style: italic; color: var(--accent-dark); }
+
+    .about p { font-size: 0.9rem; color: var(--muted); line-height: 1.9; margin-top: 1.5rem; font-weight: 300; }
+
+    .about-stats { display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+    .astat-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--accent-dark); }
+    .astat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+    /* MENU */
+    .menu-section { padding: 8rem 5rem; background: var(--ink); color: #f0ece4; }
+    .menu-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+    .menu-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 500; display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+    .menu-tag::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+    .menu-title { font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.1; }
+    .menu-title em { font-style: italic; color: var(--accent); }
+    .menu-view-all { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #aaa; text-decoration: none; border-bottom: 1px solid #444; padding-bottom: 0.2rem; transition: color 0.2s; }
+    .menu-view-all:hover { color: var(--accent); }
+
+    .menu-tabs { display: flex; gap: 0; margin-bottom: 3rem; border-bottom: 1px solid #222; }
+    .menu-tab {
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.8rem 1.8rem; cursor: pointer; color: #888;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none;
+      font-family: var(--sans);
+    }
+    .menu-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .menu-tab:hover { color: var(--bg); }
+
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .menu-item {
+      padding: 2rem 0; border-bottom: 1px solid #2e2e2e;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 2rem; transition: background 0.2s; padding-left: 0.5rem; padding-right: 0.5rem;
+      cursor: default;
+    }
+    .menu-item:hover { background: rgba(255,255,255,0.02); }
+    .menu-item:nth-child(odd) { padding-right: 3rem; }
+    .menu-item:nth-child(even) { padding-left: 3rem; border-left: 1px solid #1a1a1a; }
+
+    .menu-item-info { flex: 1; }
+    .menu-item-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; }
+    .menu-item-desc { font-size: 0.8rem; color: #aaa; margin-top: 0.4rem; line-height: 1.6; font-weight: 300; }
+    .menu-item-tag-list { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    .menu-tag-pill {
+      font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.2rem 0.6rem; border: 1px solid #444; color: #aaa;
+    }
+    .menu-item-price { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); white-space: nowrap; padding-top: 0.1rem; }
+
+    /* EXPERIENCE */
+    .experience { padding: 8rem 5rem; }
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+    .exp-card { position: relative; overflow: hidden; }
+    .exp-card-inner {
+      padding: 3rem 2.5rem;
+      border: 1px solid var(--border);
+      height: 100%; transition: border-color 0.3s;
+      background: var(--card);
+    }
+    .exp-card:hover .exp-card-inner { border-color: var(--accent); }
+    .exp-num { font-family: var(--serif); font-size: 4rem; font-weight: 300; color: var(--border); line-height: 1; margin-bottom: 1.5rem; }
+    .exp-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; }
+    .exp-desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.8rem; line-height: 1.7; font-weight: 300; }
+
+    /* RESERVATION */
+    .reservation {
+      padding: 8rem 5rem;
+      background: var(--ink); color: #f0ece4;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center;
+    }
+
+    .res-left { }
+    .res-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 500; display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem; }
+    .res-tag::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+    .res-left h2 { font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.1; }
+    .res-left h2 em { font-style: italic; color: var(--accent); }
+    .res-left p { font-size: 0.88rem; color: #bbb; line-height: 1.8; margin-top: 1.5rem; font-weight: 300; }
+
+    .res-contact { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .res-contact-item { display: flex; align-items: center; gap: 1rem; }
+    .res-contact-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #888; min-width: 80px; }
+    .res-contact-val { font-family: var(--serif); font-size: 1rem; color: #f0ece4; }
+
+    .res-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #aaa; }
+    .form-input, .form-select {
+      background: #111; border: 1px solid #222; color: var(--bg);
+      padding: 0.85rem 1rem; font-family: var(--sans); font-size: 0.88rem;
+      outline: none; transition: border-color 0.2s; width: 100%;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--accent); }
+    .form-select option { background: #111; }
+    .form-submit {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 1rem; background: var(--accent); color: var(--ink);
+      border: none; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--accent-dark); color: #fff; }
+
+    /* FOOTER */
+    footer {
+      background: #0d0b08; color: #888;
+      padding: 4rem 5rem 2rem;
+    }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; padding-bottom: 3rem; border-bottom: 1px solid #222; }
+    .footer-brand .logo { color: var(--bg); display: block; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.7; color: #888; font-weight: 300; }
+    .footer-col h4 { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: #aaa; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul a { font-size: 0.82rem; color: #777; text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; }
+    .footer-copy { font-size: 0.75rem; color: #555; }
+    .footer-socials { display: flex; gap: 1.5rem; }
+    .footer-socials a { font-size: 0.75rem; color: #777; text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-socials a:hover { color: var(--accent); }
+
+    @keyframes fadeUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero, .about, .reservation { grid-template-columns: 1fr; }
+      .hero-right { height: 50vw; min-height: 300px; }
+      .about, .reservation, .menu-section, .experience, .reservation { padding: 4rem 1.5rem; }
+      .menu-grid, .exp-grid { grid-template-columns: 1fr; }
+      .menu-item:nth-child(even) { padding-left: 0.5rem; border-left: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Sauvage</div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+  </ul>
+  <button class="nav-reserve">Reserve a Table</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Fine Dining · Est. 2018</div>
+    <h1>Where nature<br/>meets the <em>table.</em></h1>
+    <p class="hero-desc">Seasonal, foraged, and locally sourced — every plate at Sauvage is a meditation on what the land quietly offers.</p>
+    <div class="hero-actions">
+      <button class="btn-gold">Reserve a Table</button>
+      <button class="btn-outline">View Menu</button>
+    </div>
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <div class="hero-info-label">Hours</div>
+        <div class="hero-info-val">Tue–Sun, 6–11pm</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">Location</div>
+        <div class="hero-info-val">12 Rue Voltaire, Paris</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">Dress Code</div>
+        <div class="hero-info-val">Smart Casual</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&auto=format&fit=crop" alt="Fine dining dish" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      <div class="hero-img-overlay">
+        <div class="overlay-text">Chef's Tasting Menu</div>
+        <div class="overlay-price">€120 / person</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Seasonal Menu</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Locally Sourced</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Natural Wine List</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Foraged Ingredients</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Michelin Recommended</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Private Dining Available</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Seasonal Menu</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Locally Sourced</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Natural Wine List</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Foraged Ingredients</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Michelin Recommended</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Private Dining Available</span><span class="marquee-sep">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap">
+    <div class="about-img-main">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop" alt="Food preparation" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+    </div>
+    <div class="about-img-accent">2018</div>
+  </div>
+  <div class="about-content">
+    <div class="about-tag">Our Philosophy</div>
+    <h2>Rooted in the <em>season,</em><br/>honest on the plate.</h2>
+    <p>At Sauvage, we believe the best cooking begins before you enter the kitchen. Our chefs forage the surrounding countryside each morning, letting what is ripe and abundant guide every dish.</p>
+    <p>We work exclusively with farmers within 80km of Paris — people whose names we know and whose work we deeply respect. No shortcuts. No shortcuts. Just honest food, cooked with care.</p>
+    <div class="about-stats">
+      <div>
+        <div class="astat-num">80km</div>
+        <div class="astat-label">Sourcing Radius</div>
+      </div>
+      <div>
+        <div class="astat-num">12</div>
+        <div class="astat-label">Farm Partners</div>
+      </div>
+      <div>
+        <div class="astat-num">6yrs</div>
+        <div class="astat-label">Of Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="menu-tag">Seasonal Menu</div>
+      <h2 class="menu-title">Spring <em>2025</em></h2>
+    </div>
+    <a href="#" class="menu-view-all">Full Menu →</a>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active">Starters</button>
+    <button class="menu-tab">Mains</button>
+    <button class="menu-tab">Desserts</button>
+    <button class="menu-tab">Wines</button>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Asparagus & Sorrel Velouté</div>
+        <div class="menu-item-desc">White asparagus, wild sorrel cream, toasted pine nuts, lemon zest</div>
+        <div class="menu-item-tag-list">
+          <span class="menu-tag-pill">Vegan</span>
+          <span class="menu-tag-pill">Seasonal</span>
+        </div>
+      </div>
+      <div class="menu-item-price">€18</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Foraged Mushroom Tartine</div>
+        <div class="menu-item-desc">Morel, chanterelle, sourdough, cultured butter, fresh thyme oil</div>
+        <div class="menu-item-tag-list">
+          <span class="menu-tag-pill">Vegetarian</span>
+        </div>
+      </div>
+      <div class="menu-item-price">€22</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Smoked Duck Terrine</div>
+        <div class="menu-item-desc">Duck from Gascony, fig compote, brioche toast, pistachio</div>
+        <div class="menu-item-tag-list">
+          <span class="menu-tag-pill">Chef's Pick</span>
+        </div>
+      </div>
+      <div class="menu-item-price">€26</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Cured Sea Trout</div>
+        <div class="menu-item-desc">48hr cure, cucumber ribbons, dill crème fraîche, radish</div>
+        <div class="menu-item-tag-list">
+          <span class="menu-tag-pill">Raw</span>
+          <span class="menu-tag-pill">Gluten-Free</span>
+        </div>
+      </div>
+      <div class="menu-item-price">€24</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Nettle Soup</div>
+        <div class="menu-item-desc">Foraged stinging nettle, goat cheese espuma, smoked oil, walnut</div>
+        <div class="menu-item-tag-list">
+          <span class="menu-tag-pill">Vegetarian</span>
+          <span class="menu-tag-pill">Foraged</span>
+        </div>
+      </div>
+      <div class="menu-item-price">€16</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Beef Tartare</div>
+        <div class="menu-item-desc">Grass-fed Charolais, capers, egg yolk, Dijon, rye cracker</div>
+        <div class="menu-item-tag-list">
+          <span class="menu-tag-pill">Raw</span>
+          <span class="menu-tag-pill">Signature</span>
+        </div>
+      </div>
+      <div class="menu-item-price">€28</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD GALLERY -->
+<section style="padding: 5rem 5rem 0; background: var(--bg);">
+  <div style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:500;display:flex;align-items:center;gap:0.8rem;margin-bottom:2.5rem;">
+    <span style="display:inline-block;width:30px;height:1px;background:var(--accent);"></span>From Our Kitchen
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px;">
+    <div style="grid-row:1/3;overflow:hidden;">
+      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&auto=format&fit=crop" alt="Gourmet dish" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"/>
+    </div>
+    <div style="overflow:hidden;">
+      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&auto=format&fit=crop" alt="Fresh salad" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"/>
+    </div>
+    <div style="overflow:hidden;">
+      <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&auto=format&fit=crop" alt="Dessert plate" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"/>
+    </div>
+    <div style="overflow:hidden;">
+      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&auto=format&fit=crop" alt="Plated food" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"/>
+    </div>
+    <div style="overflow:hidden;">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&auto=format&fit=crop" alt="Pancakes" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"/>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-tag" style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:500;display:flex;align-items:center;gap:0.8rem;">
+    <span style="display:inline-block;width:30px;height:1px;background:var(--accent);"></span>The Experience
+  </div>
+  <h2 style="font-family:var(--serif);font-size:clamp(2.2rem,4vw,3rem);font-weight:300;margin-top:0.8rem;line-height:1.1;">
+    More than a meal.<br/><em style="font-style:italic;color:var(--accent-dark);">A full evening.</em>
+  </h2>
+
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-card-inner">
+        <div class="exp-num">01</div>
+        <div class="exp-title">The Tasting Journey</div>
+        <div class="exp-desc">Seven courses, each telling the story of a single ingredient — from root to table. Paired with natural wines from our curated cellar.</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-inner">
+        <div class="exp-num">02</div>
+        <div class="exp-title">À La Carte</div>
+        <div class="exp-desc">Freedom to explore the season's best offerings at your own pace. Three courses recommended, five courses celebrated.</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-inner">
+        <div class="exp-num">03</div>
+        <div class="exp-title">Private Dining</div>
+        <div class="exp-desc">Our cellar room seats up to 14 guests for intimate celebrations. Custom menus crafted around your preferences and occasion.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reserve">
+  <div class="res-left">
+    <div class="res-tag">Reservations</div>
+    <h2>Join us for<br/>an <em>evening.</em></h2>
+    <p>Reservations are recommended and can be made up to 30 days in advance. Walk-ins are welcome based on availability.</p>
+    <div class="res-contact">
+      <div class="res-contact-item">
+        <div class="res-contact-label">Phone</div>
+        <div class="res-contact-val">+33 1 42 67 89 00</div>
+      </div>
+      <div class="res-contact-item">
+        <div class="res-contact-label">Email</div>
+        <div class="res-contact-val">hello@sauvage-paris.fr</div>
+      </div>
+      <div class="res-contact-item">
+        <div class="res-contact-label">Address</div>
+        <div class="res-contact-val">12 Rue Voltaire, 75011 Paris</div>
+      </div>
+    </div>
+  </div>
+  <div class="res-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input class="form-input" type="text" placeholder="Jean"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input class="form-input" type="text" placeholder="Dupont"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input class="form-input" type="date"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Time</label>
+        <select class="form-select">
+          <option>6:00 PM</option>
+          <option>6:30 PM</option>
+          <option>7:00 PM</option>
+          <option>7:30 PM</option>
+          <option>8:00 PM</option>
+          <option>8:30 PM</option>
+          <option>9:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Guests</label>
+        <select class="form-select">
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4 Guests</option>
+          <option>5–8 Guests</option>
+          <option>Private Dining (9+)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Experience</label>
+        <select class="form-select">
+          <option>À La Carte</option>
+          <option>Tasting Menu</option>
+          <option>Private Dining</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Special Requests</label>
+      <input class="form-input" type="text" placeholder="Allergies, celebrations, dietary needs…"/>
+    </div>
+    <button class="form-submit">Confirm Reservation →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">Sauvage</span>
+      <p>A seasonal restaurant rooted in the French countryside. Open Tuesday through Sunday, evenings only.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">The Team</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Dine</h4>
+      <ul>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Wine List</a></li>
+        <li><a href="#">Private Events</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">+33 1 42 67 89 00</a></li>
+        <li><a href="#">hello@sauvage-paris.fr</a></li>
+        <li><a href="#">12 Rue Voltaire, Paris</a></li>
+        <li><a href="#">Directions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Sauvage Paris. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TripAdvisor</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu tab switching
+  const tabs = document.querySelectorAll('.menu-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-card, .about-img-wrap, .about-content').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
