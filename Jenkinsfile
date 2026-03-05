@@ -5,7 +5,7 @@ pipeline {
 
         stage('Clone Repo') {
             steps {
-                git 'https://github.com/yourusername/devops-dashboard.git'
+                git ' https://github.com/Kowsalya0936/Devops-Dashboard.git'
             }
         }
 
